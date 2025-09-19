@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Personal Portfolio</title>
+<style>
+  /* CSS styles */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #f4f7f6;
+    color: #333;
+  }
+  header {
+    background-color: #0066cc;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  nav {
+    margin-top: 10px;
+  }
+  nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  section {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h2 {
+    border-bottom: 3px solid #0066cc;
+    padding-bottom: 5px;
+  }
+  .about p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover {
+    transform: scale(1.05);
+  }
+  .project-card h3 {
+    margin-top: 0;
+    color: #0066cc;
+  }
+  footer {
+    text-align: center;
+    padding: 20px 10px;
+    background: #222;
+    color: white;
+    margin-top: 60px;
+  }
+  .contact-button {
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  .contact-button:hover {
+    background-color: #004999;
+  }
+  /* Modal styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+  }
+  .modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .modal-content form {
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-content label {
+    margin: 12px 0 4px 0;
+    font-weight: 600;
+  }
+  .modal-content input, 
+  .modal-content textarea {
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+  }
+  .modal-content button {
+    margin-top: 15px;
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .modal-content button:hover {
+    background-color: #004999;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ARAVINDAN</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact" id="contactLink">Contact</a>
+  </nav>
+</header>
+
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <p>Hello! I'm ARAVINDAN, a passionate web developer skilled in creating beautiful and functional websites. I enjoy turning creative ideas into real digital experiences. Welcome to my portfolio!</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>Project One</h3>
+      <p>A responsive website for a local business with interactive features and animations.</p>
+    </div>
+    <div class="project-card">
+      <h3>Project Two</h3>
+      <p>An e-commerce site with dynamic product listings and a secure checkout process.</p>
+    </div>
+    <div class="project-card">
+      <h3>Project Three</h3>
+      <p>A JavaScript game showcasing game mechanics and creative design.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <button class="contact-button" id="openModalBtn">Send a Message</button>
+</section>
+
+<!-- Modal Contact Form -->
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" i
